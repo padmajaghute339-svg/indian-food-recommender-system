@@ -1,0 +1,104 @@
+{
+  "total_dishes": 196,
+  "states_covered": 26,
+  "regional_summary": [
+    {
+      "region": "North",
+      "dish_count": 60,
+      "states_covered": 7,
+      "avg_spice_level": 2.3,
+      "avg_calories": 327.83,
+      "avg_total_time_min": 125.75,
+      "vegetarian_share": 0.8,
+      "vegan_share": 0.27,
+      "avg_popularity": 4.74,
+      "vegetarian_pct": 80.0,
+      "vegan_pct": 26.7
+    },
+    {
+      "region": "South",
+      "dish_count": 41,
+      "states_covered": 5,
+      "avg_spice_level": 2.85,
+      "avg_calories": 338.05,
+      "avg_total_time_min": 168.29,
+      "vegetarian_share": 0.66,
+      "vegan_share": 0.39,
+      "avg_popularity": 4.73,
+      "vegetarian_pct": 65.9,
+      "vegan_pct": 39.0
+    },
+    {
+      "region": "West",
+      "dish_count": 40,
+      "states_covered": 4,
+      "avg_spice_level": 2.88,
+      "avg_calories": 323.75,
+      "avg_total_time_min": 123.5,
+      "vegetarian_share": 0.75,
+      "vegan_share": 0.4,
+      "avg_popularity": 4.74,
+      "vegetarian_pct": 75.0,
+      "vegan_pct": 40.0
+    },
+    {
+      "region": "East",
+      "dish_count": 27,
+      "states_covered": 3,
+      "avg_spice_level": 2.04,
+      "avg_calories": 317.04,
+      "avg_total_time_min": 91.3,
+      "vegetarian_share": 0.67,
+      "vegan_share": 0.3,
+      "avg_popularity": 4.74,
+      "vegetarian_pct": 66.7,
+      "vegan_pct": 29.6
+    },
+    {
+      "region": "North East",
+      "dish_count": 16,
+      "states_covered": 7,
+      "avg_spice_level": 2.75,
+      "avg_calories": 259.69,
+      "avg_total_time_min": 60.62,
+      "vegetarian_share": 0.5,
+      "vegan_share": 0.5,
+      "avg_popularity": 4.64,
+      "vegetarian_pct": 50.0,
+      "vegan_pct": 50.0
+    },
+    {
+      "region": "Central",
+      "dish_count": 12,
+      "states_covered": 2,
+      "avg_spice_level": 2.42,
+      "avg_calories": 334.17,
+      "avg_total_time_min": 77.92,
+      "vegetarian_share": 0.92,
+      "vegan_share": 0.5,
+      "avg_popularity": 4.64,
+      "vegetarian_pct": 91.7,
+      "vegan_pct": 50.0
+    }
+  ],
+  "best_k": 4,
+  "best_silhouette": 0.0854,
+  "evaluation_summary": {
+    "catalog_size": 196.0,
+    "course_precision_at_5": 0.6418,
+    "region_precision_at_5": 0.5276,
+    "flavor_precision_at_5": 0.5908,
+    "diet_consistency_at_5": 0.8939,
+    "diversity_at_5": 0.673,
+    "coverage_at_5_pct": 98.47
+  },
+  "figures": [
+    "reports\\figures\\01_regional_diet_distribution.png",
+    "reports\\figures\\02_flavor_spice_heatmap.png",
+    "reports\\figures\\03_top_ingredients_analysis.png",
+    "reports\\figures\\04_nutrition_and_prep_time.png",
+    "reports\\figures\\05_culinary_clusters_pca.png",
+    "reports\\figures\\06_recommender_evaluation.png"
+  ],
+  "web_bundle": "docs\\data\\recommender_bundle.json"
+}

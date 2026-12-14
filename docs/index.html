@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RasoiAI — Indian Food Recommender System</title>
+  <meta name="description" content="Interactive Indian Food Recommender System powered by Python, Pandas, Scikit-learn TF-IDF cosine similarity, and regional culinary analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">🍛</span>
+        <div>
+          <span class="brand-title">RasoiAI</span>
+          <span class="brand-sub">Indian Food Recommender System</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="recommender">Personalized Finder</button>
+        <button class="nav-btn" data-tab="similar">Dish Similarity</button>
+        <button class="nav-btn" data-tab="analytics">Culinary Analytics</button>
+        <button class="nav-btn" data-tab="catalog">Dish Catalog</button>
+        <a class="repo-link" href="https://github.com/padmajaghute339-svg/indian-food-recommender-system" target="_blank" rel="noopener">
+          GitHub Repo ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Python • Pandas • NumPy • Scikit-learn • TF-IDF &amp; K-Means</div>
+        <h1>Personalized Indian Cuisine Discovery Across Regions, Flavors &amp; Diets</h1>
+        <p class="hero-copy">
+          Explore authentic dishes across India's 6 culinary regions. Powered by a Scikit-learn
+          hybrid TF-IDF + numerical taste-profile recommender exported directly to this live web app.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="jumpRecommender">Start Discovering Dishes</button>
+          <button class="btn-secondary" id="jumpAnalytics">Explore Regional Analytics</button>
+        </div>
+      </div>
+      <div class="kpi-grid" id="heroKpis">
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpiDishes">--</span>
+          <span class="kpi-label">Curated Indian Dishes</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpiStates">--</span>
+          <span class="kpi-label">States &amp; UTs Covered</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpiVocab">--</span>
+          <span class="kpi-label">TF-IDF Culinary Terms</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value" id="kpiConsistency">--</span>
+          <span class="kpi-label">Diet Consistency @5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <!-- TAB 1: PERSONALIZED RECOMMENDER -->
+    <section id="tab-recommender" class="tab-panel active">
+      <div class="layout-two-col">
+        <aside class="control-panel">
+          <h2>Your Taste &amp; Dietary Profile</h2>
+          <p class="panel-hint">Combine ingredients, regional traditions, spice preference, and dietary constraints.</p>
+
+          <div class="field-group">
+            <label for="ingredientsInput">Ingredients or Cravings</label>
+            <input type="text" id="ingredientsInput" placeholder="e.g., paneer, butter, tomato or coconut, curry leaves" />
+            <div class="chip-row" id="quickIngredientChips">
+              <button type="button" class="chip" data-ing="paneer, tomato, butter">Paneer &amp; Makhani</button>
+              <button type="button" class="chip" data-ing="coconut, curry leaves, mustard seeds">Coastal Coconut</button>
+              <button type="button" class="chip" data-ing="mustard oil, fish, turmeric">Bengali Mustard</button>
+              <button type="button" class="chip" data-ing="saffron, cardamom, ghee">Saffron Festive</button>
+              <button type="button" class="chip" data-ing="chickpeas, tamarind, mint">Tangy Chaat</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="dietSelect">Dietary Requirement</label>
+              <select id="dietSelect">
+                <option value="all">All Diets</option>
+                <option value="vegetarian">Vegetarian (incl. Vegan)</option>
+                <option value="vegan">Strictly Vegan</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="non-vegetarian">Non-Vegetarian</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="regionSelect">Regional Cuisine</label>
+              <select id="regionSelect">
+                <option value="All">All Regions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="courseSelect">Course</label>
+              <select id="courseSelect">
+                <option value="All">All Courses</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="flavorSelect">Flavor Profile</label>
+              <select id="flavorSelect">
+                <option value="All">Any Flavor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="spiceRange">Target Spice Level: <strong id="spiceValue">3 — Medium Spicy</strong></label>
+            <input type="range" id="spiceRange" min="1" max="5" value="3" />
+            <div class="range-labels">
+              <span>1 Mild</span><span>3 Medium</span><span>5 Fiery</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="timeRange">Max Total Time: <strong id="timeValue">Any time</strong></label>
+            <input type="range" id="timeRange" min="15" max="600" step="15" value="600" />
+            <div class="range-labels">
+              <span>15 min</span><span>120 min</span><span>Any (600m)</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Exclude Allergens</label>
+            <div class="checkbox-grid">
+              <label class="check-item"><input type="checkbox" value="dairy" class="allergen-cb" /> Dairy-Free</label>
+              <label class="check-item"><input type="checkbox" value="nuts" class="allergen-cb" /> Nut-Free</label>
+              <label class="check-item"><input type="checkbox" value="gluten" class="allergen-cb" /> Gluten-Free</label>
+              <label class="check-item"><input type="checkbox" value="seafood" class="allergen-cb" /> Seafood-Free</label>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-primary full" id="runRecommendBtn">Recommend Dishes</button>
+            <button type="button" class="btn-ghost" id="resetFiltersBtn">Reset</button>
+          </div>
+        </aside>
+
+        <div class="results-area">
+          <div class="results-header">
+            <div>
+              <h2>Top Personalized Recommendations</h2>
+              <p id="recommendStatus" class="muted">Showing top matches computed with Scikit-learn TF-IDF weights &amp; taste similarity.</p>
+            </div>
+            <div class="top-k-wrap">
+              <label for="topKSelect">Show</label>
+              <select id="topKSelect">
+                <option value="6">6 dishes</option>
+                <option value="9" selected>9 dishes</option>
+                <option value="12">12 dishes</option>
+              </select>
+            </div>
+          </div>
+          <div id="recommendResults" class="dish-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DISH-TO-DISH SIMILARITY -->
+    <section id="tab-similar" class="tab-panel">
+      <div class="sim-controls card">
+        <div class="sim-select-wrap">
+          <label for="referenceDishSelect">Select a Dish You Love</label>
+          <select id="referenceDishSelect"></select>
+        </div>
+        <div class="sim-filter-wrap">
+          <label for="simDietSelect">Filter Similar By Diet</label>
+          <select id="simDietSelect">
+            <option value="all">All Diets</option>
+            <option value="vegetarian">Vegetarian Only</option>
+            <option value="vegan">Vegan Only</option>
+            <option value="non-vegetarian">Non-Vegetarian Only</option>
+          </select>
+        </div>
+        <div class="sim-toggle-wrap">
+          <label class="check-item"><input type="checkbox" id="sameRegionOnly" /> Same region only</label>
+        </div>
+      </div>
+
+      <div id="referenceDishBanner" class="ref-banner"></div>
+      <h3 class="section-subhead">Most Similar Dishes (Hybrid TF-IDF + Taste Profile Similarity)</h3>
+      <div id="similarResults" class="dish-grid"></div>
+    </section>
+
+    <!-- TAB 3: CULINARY ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel">
+      <div class="analytics-intro card">
+        <h2>Regional Culinary Patterns &amp; ML Model Insights</h2>
+        <p>
+          Exploratory analysis across India's regional cuisines, signature ingredients, unsupervised
+          K-Means clustering in TF-IDF + nutrition space, and quantitative top-K evaluation.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Regional Dish Count &amp; Dietary Share</h3>
+          <div id="chartRegionDiet" class="plot-box"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Top 15 Signature Indian Ingredients</h3>
+          <div id="chartTopIngredients" class="plot-box"></div>
+        </div>
+        <div class="chart-card full-span">
+          <h3>2D PCA Projection of K-Means Culinary Clusters</h3>
+          <p class="muted" id="clusterSubtitle"></p>
+          <div id="chartClustersPca" class="plot-box tall"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Recommender Consistency &amp; Diversity Across K</h3>
+          <div id="chartEvalMetrics" class="plot-box"></div>
+        </div>
+        <div class="chart-card">
+          <h3>Regional Culinary Summary Table</h3>
+          <div class="table-scroll" id="regionalSummaryTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DISH CATALOG -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="catalog-toolbar card">
+        <input type="search" id="catalogSearch" placeholder="Search dishes, states, or ingredients..." />
+        <select id="catalogRegionFilter"><option value="All">All Regions</option></select>
+        <select id="catalogDietFilter">
+          <option value="all">All Diets</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="eggetarian">Eggetarian</option>
+          <option value="non-vegetarian">Non-Vegetarian</option>
+        </select>
+        <span id="catalogCount" class="muted"></span>
+      </div>
+      <div id="catalogGrid" class="dish-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Indian Food Recommender System</strong> — Built by
+        <a href="https://github.com/padmajaghute339-svg" target="_blank" rel="noopener">Padmaja Ghute</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/padmajaghute339-svg/indian-food-recommender-system" target="_blank" rel="noopener">Source Code</a>
+        <span>•</span>
+        <span>Python • Pandas • NumPy • Scikit-learn • Streamlit</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
